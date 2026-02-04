@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joanna… Will You Be My Gwen? 🕷️💖</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100svh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#ff9a9e,#fad0c4);
+  font-family:'Comic Sans MS', Arial, sans-serif;
+  overflow:hidden;
+}
+
+.container{
+  background:rgba(255,255,255,0.97);
+  padding:2.2rem;
+  border-radius:28px;
+  box-shadow:0 0 45px rgba(255,77,109,.5);
+  text-align:center;
+  width:92%;
+  max-width:740px;
+  animation:popIn .6s ease;
+  z-index:2;
+}
+
+@keyframes popIn{
+  from{transform:scale(.85);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.hidden{display:none}
+
+h1,h2{color:#ff2e63}
+p{color:#444;line-height:1.5}
+
+.cute-btn{
+  background:linear-gradient(135deg,#ff2e63,#ff758f);
+  border:none;
+  padding:16px 34px;
+  margin:12px;
+  border-radius:40px;
+  color:white;
+  font-size:1.05rem;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.cute-btn:hover{transform:scale(1.15)}
+
+.secondary{
+  background:transparent;
+  color:#ff2e63;
+  font-size:.95rem;
+}
+
+.float{
+  position:absolute;
+  font-size:2.2rem;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(110vh)}
+  to{transform:translateY(-120px)}
+}
+
+.shake{animation:shake .22s infinite}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  50%{transform:translateX(6px)}
+  75%{transform:translateX(-6px)}
+  100%{transform:translateX(6px)}
+}
+
+.zoom{animation:zoomy .6s infinite alternate}
+@keyframes zoomy{
+  from{transform:scale(1)}
+  to{transform:scale(1.25)}
+}
+
+.type{
+  border-right:3px solid #ff2e63;
+  white-space:normal;
+  word-break:break-word;
+}
+
+#error{
+  color:#ff2e63;
+  font-weight:bold;
+}
+
+input[type=range]{
+  width:100%;
+  height:12px;
+}
+
+@media (max-width:480px){
+  .container{padding:1.6rem;border-radius:22px}
+  h1{font-size:1.6rem}
+  h2{font-size:1.25rem}
+  p{font-size:.95rem}
+}
+</style>
+</head>
+
+<body>
+
+<div id="floats"></div>
+
+<div class="container">
+
+<div id="s1">
+  <h1 class="type" id="title"></h1>
+  <button class="cute-btn secondary" onclick="nextSlide(2)">Continue ↓</button>
+</div>
+
+<div id="s2" class="hidden">
+  <p>
+    “Across every universe, some people still find each other.”<br><br>
+    🕷️ <i>Peter choosing Gwen — not because it’s easy, but because it’s right.</i><br>
+    🚀 <i>Star-Lord choosing Gamora when the galaxy is loud.</i><br>
+    ⚡ <i>Jane reminding Thor who he is.</i><br>
+    ⏳ <i>Ekko believing in Jinx, even through time and damage.</i><br><br>
+    Some connections just… loop 😏
+  </p>
+  <button class="cute-btn secondary" onclick="nextSlide(3)">Continue ↓</button>
+</div>
+
+<div id="s3" class="hidden">
+  <p id="countdown"></p>
+  <h2>Quick question 😳</h2>
+  <button class="cute-btn" onclick="nextSlide(4)">YES 💕</button>
+  <button class="cute-btn shake" onclick="run(this)">No 😈</button>
+</div>
+
+<div id="s4" class="hidden">
+  <h2>Okay… how much? 😌💘</h2>
+  <input type="range" min="0" max="10000" value="100" id="meter">
+  <p><span id="val">100</span>% <span id="extra"></span></p>
+  <button class="cute-btn" onclick="nextSlide(5)">Continue ↓</button>
+</div>
+
+<div id="s5" class="hidden">
+  <h2 class="zoom">So… will you be my Gwen? 🕷️💖😭</h2>
+  <button class="cute-btn" onclick="celebrate()">YES 😭💘</button>
+  <button class="cute-btn shake" onclick="timelineError(this)">No 😤</button>
+  <div id="error"></div>
+</div>
+
+<div id="final" class="hidden">
+  <h1 class="zoom">
+    YAYYY 😭💥💖<br>
+    SHE CHOSE THIS UNIVERSE 😏
+  </h1>
+  <p>
+    Multiverse stabilized ✅<br>
+    Infinity Stones crying 💎😭<br><br>
+    <strong>Dino scrumptious</strong> 🦖💘<br>
+    officially my favorite timeline.
+  </p>
+  <div style="font-size:2.2rem">💖🕷️🚀⚡😭😏💥</div>
+  <button class="cute-btn" onclick="location.reload()">Replay 🔁</button>
+</div>
+
+</div>
+
+<script>
+const emojis=['💖','🕷️','🚀','⚡','🦖','😭','😏','💥'];
+for(let i=0;i<30;i++){
+  const f=document.createElement('div');
+  f.className='float';
+  f.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  f.style.left=Math.random()*100+'vw';
+  f.style.animationDuration=7+Math.random()*10+'s';
+  document.getElementById('floats').appendChild(f);
+}
+
+const text="Joanna… I have a multiverse-level question 🥺💖";
+let i=0;
+function type(){
+  if(i<text.length){
+    title.textContent+=text.charAt(i++);
+    setTimeout(type,90);
+  }
+}
+type();
+
+function nextSlide(n){
+  document.querySelectorAll('[id^="s"]').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('s'+n)?.classList.remove('hidden');
+}
+
+const target=new Date(new Date().getFullYear(),1,14);
+setInterval(()=>{
+  const d=Math.max(0,Math.ceil((target-new Date())/86400000));
+  countdown.textContent=`⏳ ${d} days until Valentine’s Day (no pressure, just vibes 💕)`;
+},1000);
+
+function run(btn){
+  const pad=80;
+  btn.style.position='fixed';
+  btn.style.left=Math.random()*(innerWidth-pad)+'px';
+  btn.style.top=Math.random()*(innerHeight-pad)+'px';
+}
+
+let noCount=0;
+function timelineError(btn){
+  noCount++;
+  run(btn);
+  if(noCount>=3){
+    error.textContent="🚫 ERROR: The timeline has only one ending 🕷️💔😏";
+  }
+}
+
+meter.oninput=()=>{
+  val.textContent=meter.value;
+  if(meter.value>7000) extra.textContent=" 💎 INFINITY LEVEL";
+  else if(meter.value>3000) extra.textContent=" 🚀 STAR-LORD MODE";
+  else if(meter.value>100) extra.textContent=" 🕷️ SPIDER-VERSE";
+  else extra.textContent="";
+}
+
+function celebrate(){
+  document.querySelectorAll('[id^="s"]').forEach(s=>s.classList.add('hidden'));
+  final.classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
